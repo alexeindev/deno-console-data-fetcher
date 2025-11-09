@@ -1,20 +1,24 @@
 import axios from "npm:axios";
-
-interface Pokemon {
-  id: string;
-  name: string;
-  base_experience: number;
-  abilities: unknown[];
-}
+import { Pokemon, PokemonsList } from "./pokemon.types.ts";
 
 const BASE_URL = "https://pokeapi.co/api/v2";
 
-const getPokemonByName = async (pokemonName: string) => {
+export const getPokemonByName = async (
+  pokemonName: string
+): Promise<Pokemon> => {
   const response = await axios.get<Pokemon>(
     `${BASE_URL}/pokemon/${pokemonName}`
   );
+  console.log(response.data);
   return response.data;
 };
 
-const pokemon = await getPokemonByName("pikachu");
-console.log(pokemon.name);
+export const getPokemonByID = async (id: number): Promise<Pokemon> => {
+  const response = await axios.get<Pokemon>(`${BASE_URL}/pokemon/${id}`);
+  return response.data;
+};
+
+export const getCurrentPokemonsNumber = async (): Promise<PokemonsList> => {
+  const response = await axios.get<PokemonsList>(`${BASE_URL}/pokemon`);
+  return response.data;
+};
